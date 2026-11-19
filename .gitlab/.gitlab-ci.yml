@@ -30,11 +30,11 @@ build:project:
 
 build:docker:
     stage: build
-    image: docker:29.5@sha256:7278248384185bcbb54c7a76b2f0a7d354c4aac920605cc1ab48968d961052fb
+    image: docker:29@sha256:4bbc7223f81db790097c6dea42fb93e05b8fead4f0431fbe6ccaba6e8473201c
     needs:
         - build:project
     services:
-        - docker:29.5.0-dind-rootless@sha256:2379588ca8e9ed0d452464f4aed5361da6361791ec1a2111d44515c3985b2659
+        - docker:29-dind-rootless@sha256:5a703ad0d72cd5e4fb4beca8024d6eddef6d22a46ed1d9812bf3d24ff43ccbce
     variables:
         DOCKER_TLS_CERTDIR: "/certs"
     script:
