@@ -1,6 +1,6 @@
-# syntax=docker/dockerfile:1@sha256:4edf897a3ffa55b89f906fc8cc78afdb3f1834cc9c7083565e611a8a7d5fe99e
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-FROM php:8.2-apache@sha256:89e5f7bde208a146519d12100c11e71a1d0119a10703cfc454d1bdca274147ec AS base
+FROM php:8.2-apache@sha256:b984866993ba8189f1df9f4fc4a09be9ad7603fd27b20e42a693c830f751f98d AS base
 
 # renovate: datasource=pypi depName=yt-dlp
 ARG YT_DLP_VERSION=2026.10.26
@@ -10,7 +10,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/* && \
     python3 -m pip install --no-cache-dir --break-system-packages "yt-dlp==${YT_DLP_VERSION}"
 
-COPY --from=mlocati/php-extension-installer:2@sha256:35821db0661308f64aa18483bb3af56bedc3b40090ff441ed961327d1ccbceb8 \
+COPY --from=mlocati/php-extension-installer:2@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de \
     /usr/bin/install-php-extensions /usr/local/bin/
 
 WORKDIR /var/www/html
@@ -38,7 +38,7 @@ RUN a2enmod rewrite && \
 
 COPY composer.json composer.lock ./
 
-RUN --mount=type=bind,from=composer:2,source=/usr/bin/composer,target=/usr/local/bin/composer \
+RUN --mount=type=bind,from=composer:2@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365,source=/usr/bin/composer,target=/usr/local/bin/composer \
     --mount=type=cache,target=/tmp/composer-cache \
     COMPOSER_CACHE_DIR=/tmp/composer-cache composer install \
         --no-dev \
@@ -51,7 +51,7 @@ RUN --mount=type=bind,from=composer:2,source=/usr/bin/composer,target=/usr/local
 COPY docker/configuration/vhost-default.conf /etc/apache2/sites-available/
 COPY . .
 
-RUN --mount=type=bind,from=composer:2,source=/usr/bin/composer,target=/usr/local/bin/composer \
+RUN --mount=type=bind,from=composer:2@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365,source=/usr/bin/composer,target=/usr/local/bin/composer \
     composer dump-autoload --no-dev --no-scripts --classmap-authoritative && \
     a2ensite vhost-default.conf && \
     mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" && \
