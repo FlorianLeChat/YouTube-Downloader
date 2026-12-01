@@ -5,7 +5,7 @@ stages:
 
 build:project:
     stage: build
-    image: alpine:3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+    image: alpine:3@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
     rules:
         - if: $CI_COMMIT_TAG
           when: on_success
@@ -30,11 +30,11 @@ build:project:
 
 build:docker:
     stage: build
-    image: docker:29@sha256:4bbc7223f81db790097c6dea42fb93e05b8fead4f0431fbe6ccaba6e8473201c
+    image: docker:29@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679
     needs:
         - build:project
     services:
-        - docker:29-dind-rootless@sha256:5a703ad0d72cd5e4fb4beca8024d6eddef6d22a46ed1d9812bf3d24ff43ccbce
+        - docker:29-dind-rootless@sha256:5e9c9ba41ba85de700f2b27e8fca05e85c05c68a5412ac7fd790b07fe039262f
     variables:
         DOCKER_TLS_CERTDIR: "/certs"
     script:
@@ -104,7 +104,7 @@ analyze:docker-container:
 
 deploy:ansible:
     stage: deploy
-    image: alpine:3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+    image: alpine:3@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
     variables:
         GIT_STRATEGY: none
     before_script:
