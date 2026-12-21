@@ -1,4 +1,4 @@
-# 📺 YouTube Downloader
+# 🎞️ YouTube Downloader
 
 ![HTML](.gitlab/badges/html.svg)
 ![CSS](.gitlab/badges/css.svg)
