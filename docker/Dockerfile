@@ -10,14 +10,14 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/* && \
     python3 -m pip install --no-cache-dir --break-system-packages "yt-dlp==${YT_DLP_VERSION}"
 
-COPY --from=mlocati/php-extension-installer:2@sha256:584fcc217b94a10187367552f6571cd8680ee4bf22bd752f1087a7d55e35e7de \
+COPY --from=ghcr.io/mlocati/install-php-extensions:0.14@sha256:62387ec48bd0e92fb0f947b62e0132bfa63e3dfc0f5668d976eb22157700a462 \
     /usr/bin/install-php-extensions /usr/local/bin/
 
 WORKDIR /var/www/html
 
 FROM base AS development
 
-RUN install-php-extensions zip xdebug @composer && \
+RUN install-php-extensions --install-composer zip xdebug && \
     mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini" && \
     printf '%s\n' \
       'xdebug.mode = develop,debug' \
