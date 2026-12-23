@@ -3,6 +3,7 @@
 ![HTML](.gitlab/badges/html.svg)
 ![CSS](.gitlab/badges/css.svg)
 ![PHP](.gitlab/badges/php.svg)
+![Apache](.gitlab/badges/apache.svg)
 ![Docker](.gitlab/badges/docker.svg)
 
 ## In French
